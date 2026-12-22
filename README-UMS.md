@@ -655,10 +655,8 @@ This section records how product-specific **adoption** data (as opposed to contr
 | Does the flat `/api/v1/event` payload give `ADOPTION`? | **[Tested]** No. UMS logged the converted record with `"metricType":"CONTRACTUAL"` and Amplitude showed `Account Contractual Usage`. |
 | Does an ADOPTION event reach Software Central? | **[Tested]** Yes. Upload status `success`, 1 of 1 events processed. |
 | Does it reach Amplitude? | **[Tested]** Yes, as the event `Account Adoption Usage`, about one minute after the upload. |
-| Are unregistered metric names rejected? | **[Tested]** Not in the sandbox. A made-up name (`libertyAdoptionTest`) in the metricName field passed UMS, Software Central and Amplitude. **[Said]** names are a free choice, but check with core products. |
 | Is a CR required? | **[Inference]** No. A payload-only ADOPTION event with a custom `instanceId` reached UMS, Software Central and Amplitude (Test 1), but the CR `open-liberty-adoption-test` still existed in the namespace. The payload had no `mappingId` and a different metric name, so the CR was almost certainly not used. Delete the CR and resend to confirm. A CR is still needed for breakdowns **[Said]**. |
 | What if `metricType` is omitted in the new format? | **[Tested, UMS log]** UMS logs `MetricType unspecified in payload, will set MetricType to ADOPTION`. The flat format is different: UMS converts it to `CONTRACTUAL`. |
-| Can version and edition be sent? | **[Said]** Yes, with the DB2 pattern (`breakdownDefs`). **[Open]**, see Test 2. |
 | What `productId` is accepted? | **[Tested]** The ReadyTool Cloud Annotations `productID`. The 64-character SHA-256 hash failed in Software Central. |
 
 ## Background: Why the Initial Payload Did Not Work
