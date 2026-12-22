@@ -54,7 +54,7 @@ In the left configuration panel:
 1. Click the **Save** button in the top-right corner.
 2. In the Save modal:
    - Chart Name: `PUMA | Liberty Usage Metrics | Sandbox`
-   - Save Location: select your Team Space or Personal Space (e.g., Sweetty P Devassy's Space).
+   - Save Location: select your Team Space or Personal Space.
 3. Click **Save**.
 
 ---
